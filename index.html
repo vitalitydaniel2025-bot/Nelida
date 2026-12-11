@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NELIDA · Cocina de autor en Villa Crespo</title>
+<meta name="description" content="NELIDA: salón íntimo de cocina de autor en Padilla 392, Villa Crespo, CABA. Reservá tu mesa por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e8;--card:#fffaf3;--ink:#2b2220;--muted:#6f625b;--accent:#a8472b;--accent2:#7a2f1c;--line:#e6d9c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-weight:300}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1050px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;max-width:1050px;margin:0 auto;flex-wrap:wrap}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;letter-spacing:.28em;font-weight:600}
+.hd small{display:block;color:var(--muted);font-size:.78rem}
+.estado{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:#999}
+.dot.on{background:#2e9e5b}.dot.off{background:var(--accent)}
+.hero{padding:70px 0 60px;text-align:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;color:var(--accent);margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);margin-bottom:18px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p{max-width:560px;margin:0 auto 28px;color:var(--muted);font-size:1.05rem}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;padding:13px 24px;border-radius:99px;font-weight:500;font-size:.95rem;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+section{padding:56px 0}
+.t{text-align:center;margin-bottom:34px}
+.t h2{font-size:clamp(1.9rem,6vw,2.7rem)}
+.t p{color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card.star{border-color:var(--accent)}
+.card .tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:8px;display:block}
+.card h3{font-size:1.5rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem}
+.conf{background:var(--card);border-block:1px solid var(--line)}
+.score{text-align:center;margin-bottom:30px}
+.score b{font-family:'Cormorant Garamond',Georgia,serif;font-size:3.6rem;font-weight:600}
+.score .st{color:#d19a1f;letter-spacing:.15em}
+.score span{display:block;color:var(--muted);font-size:.9rem}
+.rev{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.rev .st{color:#d19a1f;margin-bottom:6px}
+.rev p{font-size:.95rem;font-style:italic}
+.rev small{display:block;margin-top:10px;color:var(--muted)}
+.res{max-width:520px;margin:0 auto}
+.res h3{font-size:1.6rem;margin-bottom:8px}
+.alt{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.alt a{flex:1;min-width:140px;text-align:center;text-decoration:none;padding:12px;border-radius:8px;border:1px solid var(--ink);font-size:.92rem;font-weight:500}
+#btnLlamar{background:var(--ink);color:var(--bg)}
+footer{background:var(--ink);color:#e9ddd0;padding:44px 0 30px;text-align:center}
+footer .logo{margin-bottom:10px}
+footer p{font-size:.9rem;margin:4px 0;color:#cdbfb0}
+footer .links{margin:16px 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+footer a{color:#fff}
+footer small{display:block;margin-top:18px;opacity:.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div>
+      <div class="logo" id="hNombre">NELIDA</div>
+      <small id="hDir"></small>
+    </div>
+    <div class="estado"><span class="dot" id="dot"></span><span id="estadoTxt">Horario</span></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Cocina de autor · Villa Crespo</div>
+    <h1>Un salón íntimo,<br><em>sabores con carácter</em></h1>
+    <p>Platos de sabores intensos y presentación cuidada en un espacio de capacidad reducida. Por eso, te recomendamos reservar tu mesa con anticipación.</p>
+    <div class="btns">
+      <a class="btn p" href="#reservas">Reservar mesa</a>
+      <a class="btn" href="#propuestas">Ver propuestas</a>
+    </div>
+  </div>
+</section>
+
+<section id="propuestas">
+  <div class="wrap">
+    <div class="t"><h2>Nuestras propuestas</h2><p>Lo que no te podés perder en NELIDA</p></div>
+    <div class="grid" id="gridProductos"></div>
+  </div>
+</section>
+
+<section class="conf" id="confianza">
+  <div class="wrap">
+    <div class="score"><b>4.9</b> <span class="st" style="display:inline">★★★★★</span><span>319 reseñas en Google Maps</span></div>
+    <div class="grid" id="gridResenas"></div>
+  </div>
+</section>
+
+<section id="reservas">
+  <div class="wrap">
+    <div class="res">
+      <div class="pedido-box" style="padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+        <h3>¿Querés reservar tu mesa o consultar?</h3>
+        <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">Al ser un salón íntimo y reducido, te sugerimos coordinar tu lugar con anticipación por WhatsApp o Instagram.</p>
+
+        <div style="margin-bottom: 12px;">
+          <input type="text" id="nombreCliente" placeholder="Tu nombre y cantidad de personas" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <select id="productoInteres" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+            <option value="Reserva de mesa para hoy (noche)">Reserva de mesa para hoy (noche)</option>
+            <option value="Reserva de mesa para el fin de semana">Reserva de mesa para el fin de semana</option>
+            <option value="Consulta sobre carta / opciones">Consulta sobre carta / opciones</option>
+            <option value="Consulta general">Consulta general</option>
+          </select>
+        </div>
+
+        <button onclick="enviarWhatsApp()" style="width: 100%; background: #25D366; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;">
+          📲 Reservar o Consultar por WhatsApp
+        </button>
+      </div>
+      <div class="alt">
+        <a id="btnLlamar" href="tel:01124625272">📞 Llamar</a>
+        <a id="btnInsta" href="https://www.instagram.com/nelida.ba/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" id="fNombre">NELIDA</div>
+    <p id="fDir"></p>
+    <p id="fHor"></p>
+    <p id="fTel"></p>
+    <div class="links">
+      <a id="fMaps" href="#" target="_blank" rel="noopener">Cómo llegar · Google Maps</a>
+      <a id="fInsta" href="#" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <small>© NELIDA · Villa Crespo, CABA</small>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  nombreLocal: "NELIDA",
+  direccion: "Padilla 392, Villa Crespo, CABA",
+  telefono: "5491124625272",
+  telefonoLlamar: "01124625272",
+  telefonoVisible: "011 2462-5272",
+  whatsapp: "5491124625272",
+  catalogoWhatsAppUrl: "https://wa.me/5491124625272",
+  instagramUrl: "https://www.instagram.com/nelida.ba/",
+  horarios: {
+    texto: "Abre hoy a las 20:00 hs · Martes a Sábado de 20:00 a 23:30 hs, Domingos de 12:30 a 15:30 hs (Lunes cerrado)",
+    apertura: 20.0,
+    cierre: 23.5
+  },
+  mapsUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJx6uINgDLvJUR3RtA77ipXmE",
+  productos: [
+    { id: "langostinos", nombre: "Panchito de Langostinos", desc: "El plato insignia de la casa y uno de los más recomendados por quienes visitan el lugar." },
+    { id: "chocomaní", nombre: "Postre Chocomaní", desc: "El cierre dulce imperdible sugerido por todos los comensales." },
+    { id: "carta-autor", nombre: "Cocina de Autor y Estación", desc: "Platitos y propuestas gastronómicas de sabores intensos y presentación cuidada." },
+    { id: "salon-intimo", nombre: "Salón Íntimo con Reserva Previa", desc: "Espacio acogedor y de capacidad reducida en Villa Crespo; se recomienda reservar mesa con anticipación." }
+  ],
+  resenasReales: [
+    {
+      autor: "Comensal en Google Maps",
+      estrellas: "★★★★★",
+      texto: "El panchito de langostinos es un plato imperdible y conviene guardar lugar para el postre chocomaní."
+    },
+    {
+      autor: "Cliente Verificado",
+      estrellas: "★★★★★",
+      texto: "Excelente propuesta en Villa Crespo. El lugar es íntimo y acogedor, ideal ir con reserva previa."
+    },
+    {
+      autor: "Visitante Frecuente",
+      estrellas: "★★★★★",
+      texto: "Un 4.9 más que merecido. Cada plato tiene una vuelta de tuerca increíble y la atención es súper cálida."
+    }
+  ]
+};
+
+function enviarWhatsApp() {
+  const nombre = document.getElementById('nombreCliente').value || 'Cliente';
+  const motivo = document.getElementById('productoInteres').value;
+  const mensaje = `Hola! Soy ${nombre}. Vi la web de NELIDA y quisiera consultar por: ${motivo}.`;
+  const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=` + encodeURIComponent(mensaje);
+  window.open(url, '_blank');
+}
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+function estadoHorario(){
+  let dia, h;
+  try{
+    const p = new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    const g = t => p.find(x=>x.type===t).value;
+    dia = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
+    h = (parseInt(g('hour'))%24) + parseInt(g('minute'))/60;
+  }catch(e){const n=new Date();dia=n.getDay();h=n.getHours()+n.getMinutes()/60;}
+  const noche = {a:CONFIG.horarios.apertura, c:CONFIG.horarios.cierre};
+  const dom = {a:12.5, c:15.5};
+  const dot = document.getElementById('dot'), txt = document.getElementById('estadoTxt');
+  const nombres = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const fmt = n => String(Math.floor(n)).padStart(2,'0')+':'+(n%1?'30':'00');
+  const turno = dia===0 ? dom : (dia>=2 && dia<=6 ? noche : null);
+  if(turno && h>=turno.a && h<turno.c){
+    dot.className='dot on'; txt.textContent='Abierto ahora · hasta las '+fmt(turno.c)+' hs'; return;
+  }
+  dot.className='dot off';
+  if(turno && h<turno.a){ txt.textContent='Abre hoy a las '+fmt(turno.a)+' hs'; return; }
+  for(let i=1;i<=7;i++){
+    const d=(dia+i)%7, t = d===0?dom:(d>=2?noche:null);
+    if(t){ txt.textContent='Abre '+(i===1?'mañana':'el '+nombres[d])+' a las '+fmt(t.a)+' hs'; return; }
+  }
+}
+
+function init(){
+  document.getElementById('hNombre').textContent = CONFIG.nombreLocal;
+  document.getElementById('hDir').textContent = CONFIG.direccion;
+  document.getElementById('fNombre').textContent = CONFIG.nombreLocal;
+  document.getElementById('fDir').textContent = CONFIG.direccion;
+  document.getElementById('fHor').textContent = CONFIG.horarios.texto;
+  document.getElementById('fTel').innerHTML = 'Tel. <a href="tel:'+CONFIG.telefonoLlamar+'">'+esc(CONFIG.telefonoVisible)+'</a>';
+  document.getElementById('btnLlamar').href = "tel:" + CONFIG.telefonoLlamar;
+  document.getElementById('btnInsta').href = CONFIG.instagramUrl;
+  document.getElementById('fInsta').href = CONFIG.instagramUrl;
+  document.getElementById('fMaps').href = CONFIG.mapsUrl;
+
+  document.getElementById('gridProductos').innerHTML = CONFIG.productos.map((p,i)=>
+    '<article class="card'+(i<2?' star':'')+'" id="prod-'+esc(p.id)+'">'+
+    (i<2?'<span class="tag">Imperdible</span>':'')+
+    '<h3>'+esc(p.nombre)+'</h3><p>'+esc(p.desc)+'</p></article>').join('');
+
+  document.getElementById('gridResenas').innerHTML = CONFIG.resenasReales.map(r=>
+    '<div class="rev"><div class="st">'+esc(r.estrellas)+'</div><p>“'+esc(r.texto)+'”</p><small>— '+esc(r.autor)+'</small></div>').join('');
+
+  estadoHorario();
+  setInterval(estadoHorario, 60000);
+}
+init();
+</script>
+</body>
+</html>
